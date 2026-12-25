@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Packer</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="description" content="A one-click build plate packer for FDM 3D printing. Drop in an STL, pick a printer, and press Fill Plate to nest as many copies as fit using repeating patterns, quarter turns and optional 45-degree fillers, with clearance kept around supported features. Shows the packed plate as a top-down preview and exports a ready-to-slice 3MF. Also called a nesting tool or plate arranger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5163,#a3abc0);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dbee,#262e48);--cobalt:#1240e0;--cobalt-ink:light-dark(#1240e0,#7d9bff);--plate:#2b2e33;--part:#0f1012}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--cobalt-ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{background:var(--cobalt);color:#fff;padding:14px 20px}
+.strip .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.strip h1{margin:0;font-size:34px;line-height:1.05}
+.strip p{margin:0;opacity:.92;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.drop{border:2px dashed var(--cobalt-ink);border-radius:10px;padding:18px 12px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop.over{background:color-mix(in srgb,var(--cobalt) 12%,var(--bg))}
+.drop strong{display:block;font-size:16px}
+.drop span{font-size:13px;color:var(--mute)}
+.parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.parts li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px}
+.parts .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parts .sz{display:block;font-size:13px;color:var(--mute)}
+.parts input{width:56px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--bg);color:var(--ink)}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:20px;border-radius:6px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+label.f small{font-weight:400;color:var(--mute);font-size:13px}
+.f select,.f input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--cobalt);color:#fff;font-weight:600;font-size:18px;cursor:pointer}
+.go:disabled{opacity:.55;cursor:progress}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details .body{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--cobalt)}
+.chk small{display:block;color:var(--mute);font-size:13px}
+.tip{font-size:13px;color:var(--mute);margin:0}
+</style>
+<header class="strip"><div class="in">
+<h1>Plate Packer</h1>
+<p>One click fills the plate: nested patterns, quarter turns, corner fillers, clearance where supports go.</p><p style="margin-left:auto;font-size:13px;opacity:.85">by TME Design Works</p>
+</div></header>
+<main>
+<section class="panel" aria-label="Setup">
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add STL files">
+    <strong>Drop STL files here</strong>
+    <span>or tap to choose. Lay each part the way you'll print it first.</span>
+    <input type="file" id="file" accept=".stl" multiple hidden>
+  </div>
+  <ul class="parts" id="parts"></ul>
+  <div class="row2">
+    <label class="f">Printer
+      <select id="printer"></select>
+    </label>
+    <label class="f">Plate (mm)
+      <input id="bed" inputmode="text" value="340 x 320" aria-label="Plate width x depth in mm">
+    </label>
+  </div>
+  <button class="go" id="go">Fill Plate</button>
+  <details id="adv">
+    <summary>Advanced</summary>
+    <div class="body">
+      <div class="row2">
+        <label class="f">Gap between parts<input id="gap" type="number" min="0" max="30" step="0.5" value="3"><small>mm</small></label>
+        <label class="f">Edge margin<input id="edge" type="number" min="0" max="30" step="0.5" value="3"><small>mm</small></label>
+      </div>
+      <label class="f">Supports
+        <select id="smode">
+          <option value="normal">Standard (straight down)</option>
+          <option value="tree">Tree (branches reach out)</option>
+          <option value="none">None, or painted on the part only</option>
+        </select>
+        <small>Match your slicer. Tree supports anchor farther out, so they need much more room.</small></label>
+      <label class="f">Support clearance<input id="sup" type="number" min="0" max="40" step="1" value="10"><small>mm kept clear around overhangs that get supports. Tree mode adds more for taller overhangs.</small></label>
+      <label class="chk"><input type="checkbox" id="a45" checked><span>Allow 45° corner fillers<small>Angled copies in leftover space. Off keeps every part square to the plate.</small></span></label>
+      <label class="chk"><input type="checkbox" id="kits" checked><span>Complete kits only<small>With several parts, keep only whole sets in the ratio you set.</small></span></label>
+    </div>
+  </details>
+  <p class="tip">Parts only turn flat on the plate, so the face on the bed and the layer direction stay as you set them.</p>
+</section>
+
+<style>
+.stage{display:flex;flex-direction:column;gap:12px}
+.result{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 18px}
+.big{font-size:52px;line-height:1.05;margin:0}
+.big span{font-size:20px;font-family:Inter,system-ui,sans-serif;font-weight:500;color:var(--mute);margin-left:6px}
+.status{font-size:14px;color:var(--mute);flex:1 1 220px}
+.exp{min-height:44px;padding:0 18px;border:2px solid var(--cobalt);border-radius:10px;background:var(--bg);color:var(--cobalt-ink);font-weight:600;cursor:pointer}
+.exp:disabled{opacity:.5;cursor:default}
+.plate{position:relative;background:var(--plate);border-radius:14px;padding:14px;aspect-ratio:340/320}
+canvas{width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sample{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--cobalt);transition:width .4s}
+</style>
+<section class="stage" aria-label="Plate">
+  <div class="result">
+    <p class="big" id="count">35<span id="unit">parts</span></p>
+    <p class="status" id="status" aria-live="polite">Ready.</p>
+    <button class="exp" id="export">Export 3MF</button>
+  </div>
+  <div class="bar" aria-hidden="true"><b id="bar"></b></div>
+  <div class="plate" id="plateBox"><canvas id="cv" role="img" aria-label="Top-down view of the packed plate"></canvas></div>
+  <div class="legend"><span><i style="background:#0f1012;outline:1px solid #6b7180"></i>Part</span><span><i style="background:rgba(125,155,255,.55)"></i>Support zone, kept clear</span><span id="sampleNote" class="sample">Sample: a hook body, 35 on a Bambu H2S plate.</span></div>
+</section>
+</main>
+<footer style="max-width:1240px;margin:0 auto;padding:0 16px 28px;font-size:13px;color:var(--mute)">
+Plate Packer v1.0 · Runs entirely in your browser; your files never leave your computer. · Free and open source under the MIT license.
+</footer>
+
+<script id="engine">
+// Plate packing engine: rule-aware 2D nesting for FDM build plates.
+// Works in the browser and in Node. All geometry on a raster grid (RES mm per cell).
+(function (root) {
+'use strict';
+
+// ---------- STL ----------
+function parseSTL(buf) {
+  const dv = new DataView(buf);
+  const n = dv.getUint32(80, true);
+  if (84 + n * 50 === buf.byteLength) {
+    const t = new Float32Array(n * 9);
+    for (let i = 0; i < n; i++) {
+      const o = 84 + i * 50 + 12;
+      for (let k = 0; k < 9; k++) t[i * 9 + k] = dv.getFloat32(o + k * 4, true);
+    }
+    return t;
+  }
+  const txt = new TextDecoder().decode(new Uint8Array(buf));
+  const v = []; const re = /vertex\s+([-+\d.eE]+)\s+([-+\d.eE]+)\s+([-+\d.eE]+)/g; let m;
+  while ((m = re.exec(txt))) v.push(+m[1], +m[2], +m[3]);
+  return new Float32Array(v);
+}
+
+function bounds(t) {
+  const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < t.length; i += 3) for (let k = 0; k < 3; k++) {
+    if (t[i + k] < b[k]) b[k] = t[i + k]; if (t[i + k] > b[k + 3]) b[k + 3] = t[i + k];
+  }
+  return b;
+}
+
+// ---------- bit masks ----------
+function Mask(w, h) { this.w = w; this.h = h; this.ww = ((w + 31) >> 5) + 1; this.d = new Uint32Array(this.ww * h); }
+Mask.prototype.set = function (x, y) { if (x < 0 || y < 0 || x >= this.w || y >= this.h) return; this.d[y * this.ww + (x >> 5)] |= (1 << (x & 31)) >>> 0; };
+Mask.prototype.get = function (x, y) { if (x < 0 || y < 0 || x >= this.w || y >= this.h) return 0; return (this.d[y * this.ww + (x >> 5)] >>> (x & 31)) & 1; };
+
+function fillTri(M, ax, ay, bx, by, cx, cy) {
+  // cell (x,y) covers [x,x+1); fill cells whose centre is inside, plus vertices' cells (thin parts)
+  const minY = Math.max(0, Math.floor(Math.min(ay, by, cy))), maxY = Math.min(M.h - 1, Math.ceil(Math.max(ay, by, cy)));
+  const ex = [[ax, ay, bx, by], [bx, by, cx, cy], [cx, cy, ax, ay]];
+  for (let y = minY; y <= maxY; y++) {
+    const yc = y + 0.5; let lo = Infinity, hi = -Infinity;
+    for (const [x1, y1, x2, y2] of ex) {
+      if ((y1 <= yc && y2 > yc) || (y2 <= yc && y1 > yc)) {
+        const x = x1 + (yc - y1) * (x2 - x1) / (y2 - y1); if (x < lo) lo = x; if (x > hi) hi = x;
+      }
+    }
+    if (lo <= hi) for (let x = Math.floor(lo + 0.5); x <= Math.floor(hi - 0.5); x++) M.set(x, y);
+  }
+  M.set(Math.floor(ax), Math.floor(ay)); M.set(Math.floor(bx), Math.floor(by)); M.set(Math.floor(cx), Math.floor(cy));
+}
+
+function dilate(M, r) {
+  if (r <= 0) return copyMask(M);
+  const O = new Mask(M.w, M.h); const offs = [];
+  for (let dy = -r; dy <= r; dy++) { const dx = Math.floor(Math.sqrt(r * r - dy * dy) + 1e-9); offs.push([dy, dx]); }
+  // row-run dilation: for each set cell, set horizontal span per dy
+  for (let y = 0; y < M.h; y++) for (let x = 0; x < M.w; x++) if (M.get(x, y)) {
+    for (const [dy, dx] of offs) { const yy = y + dy; if (yy < 0 || yy >= M.h) continue; for (let xx = x - dx; xx <= x + dx; xx++) O.set(xx, yy); }
+  }
+  return O;
+}
+function copyMask(M) { const O = new Mask(M.w, M.h); O.d.set(M.d); return O; }
+function orMask(A, B) { const O = copyMask(A); for (let i = 0; i < O.d.length; i++) O.d[i] |= B.d[i]; return O; }
+
+// does mask S placed with its (0,0) at (x,y) of grid G overlap any set bit of G? (x,y may be negative)
+function overlaps(S, G, x, y) {
+  const sh = ((x % 32) + 32) % 32, w0 = (x - sh) / 32;
+  for (let r = 0; r < S.h; r++) {
+    const gy = y + r; const sRow = r * S.ww;
+    let any = false; for (let i = 0; i < S.ww; i++) if (S.d[sRow + i]) { any = true; break; }
+    if (!any) continue;
+    if (gy < 0 || gy >= G.h) return true; // outside grid counts as blocked
+    const gRow = gy * G.ww; let carry = 0;
+    for (let i = 0; i <= S.ww; i++) {
+      const m = i < S.ww ? S.d[sRow + i] : 0;
+      const v = sh ? (((m << sh) | carry) >>> 0) : m;
+      carry = sh ? (m >>> (32 - sh)) : 0;
+      if (!v) continue;
+      const gw = w0 + i;
+      if (gw < 0 || gw >= G.ww) return true;
+      if (G.d[gRow + gw] & v) return true;
+    }
+  }
+  return false;
+}
+function stamp(S, G, x, y) {
+  const sh = ((x % 32) + 32) % 32, w0 = (x - sh) / 32;
+  for (let r = 0; r < S.h; r++) {
+    const gy = y + r; if (gy < 0 || gy >= G.h) continue; const sRow = r * S.ww, gRow = gy * G.ww; let carry = 0;
+    for (let i = 0; i <= S.ww; i++) {
+      const m = i < S.ww ? S.d[sRow + i] : 0; const v = sh ? (((m << sh) | carry) >>> 0) : m; carry = sh ? (m >>> (32 - sh)) : 0;
+      const gw = w0 + i; if (v && gw >= 0 && gw < G.ww) G.d[gRow + gw] |= v;
+    }
+  }
+}
+
+// ---------- part shapes ----------
+// opts: res, gap, supportClear, supportAngle (deg from vertical, default 45)
+function makeShapes(tris, angles, opts) {
+  const res = opts.res, b = bounds(tris);
+  const cosT = Math.cos((90 - (opts.supportAngle || 45)) * Math.PI / 180); // overhang if normal.z < -cosT
+  const mode = opts.supportMode || 'normal';
+  const gapC = Math.ceil(opts.gap / res + 0.5), supC = mode === 'none' ? 0 : Math.ceil((opts.supportClear || 0) / res);
+  const treeMax = mode === 'tree' ? supC + Math.ceil((0.8 * (b[5] - b[2])) / res) + 4 : 0;
+  const P = Math.max(gapC, supC, treeMax) + 2;
+  const cx = (b[0] + b[3]) / 2, cy = (b[1] + b[4]) / 2;
+  const shapes = [];
+  for (const ang of angles) {
+    const a = ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    // rotated XY extents
+    let mnx = Infinity, mny = Infinity, mxx = -Infinity, mxy = -Infinity;
+    const R = new Float32Array(tris.length);
+    for (let i = 0; i < tris.length; i += 3) {
+      const x = tris[i] - cx, y = tris[i + 1] - cy;
+      const rx = x * ca - y * sa, ry = x * sa + y * ca;
+      R[i] = rx; R[i + 1] = ry; R[i + 2] = tris[i + 2];
+      if (rx < mnx) mnx = rx; if (rx > mxx) mxx = rx; if (ry < mny) mny = ry; if (ry > mxy) mxy = ry;
+    }
+    const w = Math.ceil((mxx - mnx) / res) + 2 * P + 2, h = Math.ceil((mxy - mny) / res) + 2 * P + 2;
+    const F = new Mask(w, h), Z = new Mask(w, h); const treeZ = new Map();
+    const gx = v => (v - mnx) / res + P + 1, gy = v => (v - mny) / res + P + 1;
+    let zones = 0;
+    for (let i = 0; i < R.length; i += 9) {
+      const ax = gx(R[i]), ay = gy(R[i + 1]), bx = gx(R[i + 3]), by = gy(R[i + 4]), qx = gx(R[i + 6]), qy = gy(R[i + 7]);
+      fillTri(F, ax, ay, bx, by, qx, qy);
+      if (mode !== 'none' && (supC > 0 || mode === 'tree')) {
+        const ux = R[i + 3] - R[i], uy = R[i + 4] - R[i + 1], uz = R[i + 5] - R[i + 2];
+        const vx = R[i + 6] - R[i], vy = R[i + 7] - R[i + 1], vz = R[i + 8] - R[i + 2];
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nl = Math.hypot(nx, ny, nz) || 1;
+        const zmin = Math.min(R[i + 2], R[i + 5], R[i + 8]) - b[2];
+        if (nz / nl < -cosT && zmin > 0.4) {
+          if (opts.supportMode === 'tree') {
+            // tree branches lean out, so the anchor can land up to ~0.8 x the overhang height away
+            const zmid = (R[i + 2] + R[i + 5] + R[i + 8]) / 3 - b[2];
+            const rad = supC + Math.round((0.8 * zmid) / res / 4) * 4;
+            let zm = treeZ.get(rad); if (!zm) { zm = new Mask(w, h); treeZ.set(rad, zm); }
+            fillTri(zm, ax, ay, bx, by, qx, qy);
+          } else fillTri(Z, ax, ay, bx, by, qx, qy);
+          zones++;
+        }
+      }
+    }
+    let K = orMask(dilate(F, gapC), dilate(Z, supC));
+    for (const [rad, zm] of treeZ) { K = orMask(K, dilate(zm, rad)); Z.d.forEach((v, k) => { Z.d[k] = v | zm.d[k]; }); }
+    // tight footprint bbox inside the mask
+    let fx0 = w, fy0 = h, fx1 = -1, fy1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (F.get(x, y)) { if (x < fx0) fx0 = x; if (x > fx1) fx1 = x; if (y < fy0) fy0 = y; if (y > fy1) fy1 = y; }
+    let area = 0; for (let i = 0; i < F.d.length; i++) { let v = F.d[i]; while (v) { v &= v - 1; area++; } }
+    shapes.push({ ang, F, K, Z, w, h, fx0, fy0, fx1, fy1, area, zones,
+      // world position of the part centre when mask (0,0) sits at grid (X,Y): centre = ((X + off.x)*res, (Y + off.y)*res)
+      off: { x: (-mnx) / res + P + 1, y: (-mny) / res + P + 1 } });
+  }
+  return { shapes, cx, cy, zmin: b[2], res, P };
+}
+
+// ---------- plate ----------
+function Plate(bedW, bedH, edge, res, P) {
+  this.res = res; this.P = P;
+  this.W = Math.round(bedW / res); this.H = Math.round(bedH / res);
+  this.e = Math.ceil(edge / res);
+  this.GW = this.W + 2 * P; this.GH = this.H + 2 * P;
+  this.occF = new Mask(this.GW, this.GH); this.occK = new Mask(this.GW, this.GH);
+  this.walls = new Mask(this.GW, this.GH); // area where a part footprint may not go
+  for (let y = 0; y < this.GH; y++) for (let x = 0; x < this.GW; x++) {
+    const ix = x - P, iy = y - P;
+    if (ix < this.e || iy < this.e || ix >= this.W - this.e || iy >= this.H - this.e) this.walls.set(x, y);
+  }
+  this.placed = [];
+}
+Plate.prototype.fits = function (s, X, Y) { // X,Y in grid coords of mask origin
+  return !overlaps(s.F, this.walls, X, Y) && !overlaps(s.F, this.occK, X, Y) && !overlaps(s.K, this.occF, X, Y);
+};
+Plate.prototype.put = function (s, X, Y, part) { stamp(s.F, this.occF, X, Y); stamp(s.K, this.occK, X, Y); this.placed.push({ s, X, Y, part }); };
+Plate.prototype.clone = function () {
+  const p = Object.create(Plate.prototype); Object.assign(p, this);
+  p.occF = copyMask(this.occF); p.occK = copyMask(this.occK); p.placed = this.placed.slice(); return p;
+};
+
+// ---------- lattice search for one shape ----------
+function pairFeasibleFn(s) {
+  // scratch grid holding s at its centre
+  const SW = s.w * 3, SH = s.h * 3, ox = s.w, oy = s.h;
+  const gF = new Mask(SW, SH), gK = new Mask(SW, SH); stamp(s.F, gF, ox, oy); stamp(s.K, gK, ox, oy);
+  const memo = new Map();
+  return function (dx, dy) {
+    if (Math.abs(dx) >= s.w || Math.abs(dy) >= s.h) return true;
+    const key = dx * 100003 + dy; let v = memo.get(key);
+    if (v === undefined) { v = !overlaps(s.F, gK, ox + dx, oy + dy) && !overlaps(s.K, gF, ox + dx, oy + dy); memo.set(key, v); }
+    return v;
+  };
+}
+
+function latticeCandidates(s, feas, stepDeg) {
+  const cand = []; const seen = new Set();
+  for (let th = 0; th < 180; th += stepDeg) {
+    const c = Math.cos(th * Math.PI / 180), sn = Math.sin(th * Math.PI / 180);
+    for (let t = 1; t < Math.max(s.w, s.h) * 1.5; t++) {
+      const dx = Math.round(c * t), dy = Math.round(sn * t);
+      if (feas(dx, dy)) { const k = dx + ',' + dy; if (!seen.has(k)) { seen.add(k); cand.push([dx, dy]); } break; }
+    }
+  }
+  return cand;
+}
+
+function latticeValid(a, b, feas) {
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
+    if (!i && !j) continue; if (!feas(i * a[0] + j * b[0], i * a[1] + j * b[1])) return false;
+  }
+  return true;
+}
+
+function placeLattice(plate, s, a, b, part) {
+  // try phases, keep best count
+  const det = a[0] * b[1] - a[1] * b[0]; if (!det) return null;
+  let best = null;
+  const span = Math.max(plate.GW, plate.GH) * 2;
+  const nphase = 8;
+  for (let pi = 0; pi < nphase; pi++) for (let pj = 0; pj < nphase; pj++) {
+    const o = [Math.round((pi / nphase) * a[0] + (pj / nphase) * b[0]), Math.round((pi / nphase) * a[1] + (pj / nphase) * b[1])];
+    const pts = [];
+    // enumerate lattice points covering the plate
+    const ninv = Math.ceil(span / Math.max(1, Math.min(Math.hypot(a[0], a[1]), Math.hypot(b[0], b[1])))) + 2;
+    for (let i = -ninv; i <= ninv; i++) for (let j = -ninv; j <= ninv; j++) {
+      const X = o[0] + i * a[0] + j * b[0], Y = o[1] + i * a[1] + j * b[1];
+      // quick bounds on footprint
+      const x0 = X + s.fx0 - plate.P, y0 = Y + s.fy0 - plate.P, x1 = X + s.fx1 - plate.P, y1 = Y + s.fy1 - plate.P;
+      if (x0 < plate.e || y0 < plate.e || x1 >= plate.W - plate.e || y1 >= plate.H - plate.e) continue;
+      pts.push([X, Y]);
+    }
+    if (!best || pts.length > best.length) best = pts;
+  }
+  return best;
+}
+
+// greedy fill: bottom-left first-fit over all given shapes
+function greedyFill(plate, shapeSets, step, maxN) {
+  // bottom-left first-fit. Occupancy only grows, so a scan point that failed stays failed:
+  // resume from the last placement instead of rescanning the plate.
+  let n = 0, Y = 0, X = 0;
+  while (!maxN || n < maxN) {
+    let found = null;
+    for (; Y < plate.GH && !found; Y += step, X = 0) {
+      for (; X < plate.GW && !found; X += step) {
+        for (const { s, part } of shapeSets) {
+          const X0 = X - s.fx0, Y0 = Y - s.fy0;
+          if (plate.fits(s, X0, Y0)) { found = { s, X: X0, Y: Y0, part }; break; }
+        }
+        if (found) break;
+      }
+      if (found) break;
+    }
+    if (!found) break;
+    plate.put(found.s, found.X, found.Y, found.part); n++;
+  }
+  return n;
+}
+
+// ---------- main: fill plate with one part ----------
+function fillPlate(tris, cfg, progress) {
+  const res = cfg.res || 0.5;
+  const base = [0, 90, 180, 270];
+  const extra = cfg.allow45 ? [45, 135, 225, 315] : [];
+  const geo = makeShapes(tris, base.concat(extra), { res, gap: cfg.gap, supportClear: cfg.supportClear, supportAngle: cfg.supportAngle, supportMode: cfg.supportMode });
+  const shapes = geo.shapes; const P = geo.P;
+  const mk = () => new Plate(cfg.bedW, cfg.bedH, cfg.edge, res, P);
+  const step = Math.max(1, Math.round((cfg.scanStep || 1) / res));
+  let best = null;
+  const tryResult = (plate, label) => { if (!best || plate.placed.length > best.placed.length) { best = plate; best.label = label; } };
+
+  // 1) plain greedy, each orientation order
+  for (const s of shapes.slice(0, 2)) {
+    const p = mk(); greedyFill(p, [{ s, part: 0 }].concat(shapes.filter(x => x !== s).map(x => ({ s: x, part: 0 }))), Math.max(step, Math.round(2 / res)));
+    tryResult(p, 'greedy ' + s.ang);
+  }
+  progress && progress('Searching patterns…', best.placed.length);
+  // 2) lattices of one orientation, then greedy fill the leftovers with everything
+  const cands = [];
+  for (const s of shapes.slice(0, 4)) {
+    const feas = pairFeasibleFn(s);
+    const vecs = latticeCandidates(s, feas, cfg.dirStep || 3);
+    const pairs = [];
+    for (let i = 0; i < vecs.length; i++) for (let j = i + 1; j < vecs.length; j++) {
+      const a = vecs[i], b = vecs[j]; const det = Math.abs(a[0] * b[1] - a[1] * b[0]);
+      if (det < s.area * 0.9) continue; pairs.push([det, a, b]);
+    }
+    pairs.sort((x, y) => x[0] - y[0]);
+    let kept = 0;
+    for (const [det, a, b] of pairs) {
+      if (kept >= (cfg.latticeKeep || 12)) break;
+      if (!latticeValid(a, b, feas)) continue;
+      kept++; cands.push({ s, a, b, det });
+    }
+  }
+  // score every lattice by how many copies it places (cheap), then fill leftovers only for the best few
+  const scored = [];
+  for (const c of cands) {
+    const p = mk(); const pts = placeLattice(p, c.s, c.a, c.b, 0); if (!pts) continue;
+    for (const [X, Y] of pts) if (p.fits(c.s, X, Y)) p.put(c.s, X, Y, 0);
+    scored.push({ p, c });
+  }
+  scored.sort((x, y) => y.p.placed.length - x.p.placed.length);
+  const coarse = Math.max(step, Math.round(2 / res));
+  const top = scored.slice(0, cfg.topLattices || 8).map(({ p, c }) => {
+    const q = p.clone(); greedyFill(q, shapes.map(s => ({ s, part: 0 })), coarse);
+    return { p, q, c };
+  }).sort((x, y) => y.q.placed.length - x.q.placed.length);
+  for (const { p, q, c } of top.slice(0, 2)) {           // refine the two best with a fine scan
+    const r = p.clone(); greedyFill(r, shapes.map(s => ({ s, part: 0 })), step);
+    const pick = r.placed.length >= q.placed.length ? r : q;
+    tryResult(pick, 'lattice ' + c.s.ang + ' ' + c.a + ' / ' + c.b);
+  }
+  for (const { q, c } of top) tryResult(q, 'lattice ' + c.s.ang);
+  progress && progress('Done', best.placed.length);
+  return { plate: best, geo };
+}
+
+// ---------- kits: several parts in a ratio (e.g. body:jaw:screw = 1:1:1) ----------
+function fillKits(partsTris, ratios, cfg, progress) {
+  const res = cfg.res || 0.5;
+  const angs = [0, 90, 180, 270].concat(cfg.allow45 ? [45, 135, 225, 315] : []);
+  const geos = partsTris.map(t => makeShapes(t, angs, { res, gap: cfg.gap, supportClear: cfg.supportClear, supportAngle: cfg.supportAngle, supportMode: cfg.supportMode }));
+  const P = Math.max(...geos.map(g => g.P));
+  geos.forEach(g => { if (g.P !== P) { /* re-pad smaller shapes to common P */ } });
+  const step = Math.max(1, Math.round((cfg.scanStep || 1) / res));
+  // biggest part first gives the best layouts; try a few start orders
+  const order = geos.map((g, i) => i).sort((a, b) => geos[b].shapes[0].area - geos[a].shapes[0].area);
+  let best = null;
+  for (let rot = 0; rot < Math.min(4, angs.length); rot++) {
+    const plate = new Plate(cfg.bedW, cfg.bedH, cfg.edge, res, P);
+    const cnt = geos.map(() => 0), done = geos.map(() => false), ptr = geos.map(() => ({ X: 0, Y: 0 }));
+    while (done.some(d => !d)) {
+      // next type: lowest count/ratio, ties -> biggest
+      let t = -1, bestR = Infinity;
+      for (const i of order) if (!done[i]) { const r = cnt[i] / ratios[i]; if (r < bestR - 1e-9) { bestR = r; t = i; } }
+      const sh = geos[t].shapes.slice(rot).concat(geos[t].shapes.slice(0, rot));
+      let found = null; let { X, Y } = ptr[t];
+      for (; Y < plate.GH && !found; Y += step, X = 0) {
+        for (; X < plate.GW && !found; X += step) {
+          for (const s of sh) { const X0 = X - s.fx0, Y0 = Y - s.fy0; if (plate.fits(s, X0, Y0)) { found = { s, X: X0, Y: Y0 }; break; } }
+          if (found) break;
+        }
+        if (found) break;
+      }
+      if (!found) { done[t] = true; continue; }
+      ptr[t] = { X, Y }; plate.put(found.s, found.X, found.Y, t); cnt[t]++;
+      // when a type is exhausted, the others keep going (extras)
+    }
+    const kitsN = Math.min(...cnt.map((c, i) => Math.floor(c / ratios[i])));
+    if (!best || kitsN > best.kits || (kitsN === best.kits && plate.placed.length > best.plate.placed.length)) best = { plate, kits: kitsN, cnt };
+    progress && progress('Packing kits…', best.kits);
+  }
+  if (cfg.completeKitsOnly) {
+    const keep = ratios.map(r => r * best.kits), seen = ratios.map(() => 0);
+    best.plate.placed = best.plate.placed.filter(p => (seen[p.part]++ < keep[p.part]));
+  }
+  return { plate: best.plate, geos, kits: best.kits };
+}
+
+// placements -> list of {ang, x, y} in mm, bed coordinates (part XY centre)
+function placementsMM(result) {
+  const plate = result.plate; const res = plate.res;
+  return plate.placed.map(p => ({ ang: p.s.ang, x: (p.X - plate.P + p.s.off.x) * res, y: (p.Y - plate.P + p.s.off.y) * res, part: p.part }));
+}
+
+// ---------- 3MF export (zip, stored) ----------
+const crcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = crcTable[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}]
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(h.buffer), nm, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true);
+    c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + sz;
+  }
+  const cdSize = central.reduce((s, a) => s + a.length, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  const all = parts.concat(central, [new Uint8Array(e.buffer)]);
+  const total = all.reduce((s, a) => s + a.length, 0); const out = new Uint8Array(total); let p = 0;
+  for (const a of all) { out.set(a, p); p += a.length; }
+  return out;
+}
+
+function build3MF(objects, items) {
+  // objects: [{tris, cx, cy, zmin, name}] ; items: [{obj, ang, x, y}]
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n<resources>\n';
+  const meshXml = objects.map(o => {
+    // weld vertices
+    const map = new Map(); const verts = []; const tri = [];
+    const t = o.tris;
+    for (let i = 0; i < t.length; i += 3) {
+      const x = t[i] - o.cx, y = t[i + 1] - o.cy, z = t[i + 2] - o.zmin;
+      const k = x.toFixed(4) + ',' + y.toFixed(4) + ',' + z.toFixed(4); let id = map.get(k);
+      if (id === undefined) { id = verts.length / 3; map.set(k, id); verts.push(x, y, z); }
+      tri.push(id);
+    }
+    const vs = []; for (let i = 0; i < verts.length; i += 3) vs.push(`<vertex x="${verts[i].toFixed(4)}" y="${verts[i + 1].toFixed(4)}" z="${verts[i + 2].toFixed(4)}"/>`);
+    const ts = []; for (let i = 0; i < tri.length; i += 3) if (tri[i] !== tri[i + 1] && tri[i + 1] !== tri[i + 2] && tri[i] !== tri[i + 2]) ts.push(`<triangle v1="${tri[i]}" v2="${tri[i + 1]}" v3="${tri[i + 2]}"/>`);
+    return `<mesh><vertices>${vs.join('')}</vertices><triangles>${ts.join('')}</triangles></mesh>`;
+  });
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  items.forEach((it, k) => {
+    xml += `<object id="${k + 1}" name="${esc(objects[it.obj].name)}_${k + 1}" type="model">${meshXml[it.obj]}</object>\n`;
+  });
+  xml += '</resources>\n<build>\n';
+  items.forEach((it, k) => {
+    const a = it.ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const m = [c, s, 0, -s, c, 0, 0, 0, 1, it.x, it.y, 0].map(v => (Math.abs(v) < 1e-12 ? 0 : +v.toFixed(5)));
+    xml += `<item objectid="${k + 1}" transform="${m.join(' ')}"/>\n`;
+  });
+  xml += '</build>\n</model>\n';
+  const enc = new TextEncoder();
+  return zipStore([
+    { name: '[Content_Types].xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>') },
+    { name: '_rels/.rels', data: enc.encode('<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>') },
+    { name: '3D/3dmodel.model', data: enc.encode(xml) }
+  ]);
+}
+
+const API = { parseSTL, bounds, makeShapes, fillPlate, fillKits, placementsMM, build3MF, Mask, overlaps };
+if (typeof module !== 'undefined') module.exports = API; else root.PlatePack = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="sample-stl" type="application/octet-stream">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AAAAAAAAAAAAAIxCAACAQjMzG0IAAIxCAAB0QjMzG0IAAAAAgD8AAAAAAAAAgAAAjEIAAAAAAAAAAAAAjEIAAIZCMzMbQgAAjEIAAIBCMzMbQgAAAACAPwAAAAAAAACAAACMQgAAAAAAAAAAAACMQgAAjEIzMxtCAACMQgAAhkIzMxtCAAAAAIC/AAAAAAAAAAAAAHBCAACYQgAAAAAAAHBCAAAIQjMzG0IAAHBCAAAUQjMzG0IAAAAAgL8AAAAAAAAAAAAAcEIAAJhCAAAAAAAAcEIAABRCMzMbQgAAcEIAACBCMzMbQgAAAACAvwAAAAAAAAAAAABwQgAAmEIAAAAAAABwQgAAIEIzMxtCAABwQgAALEIzMxtCAAAAAIC/AAAAAAAAAAAAAHBCAACYQgAAAAAAAHBCAAAsQjMzG0IAAHBCAAA4QjMzG0IAAAAAgD8AAAAAAAAAgAAAjEIAAAAAAAAAAAAAjEIAAJJCMzMbQgAAjEIAAIxCMzMbQgAAAACAPwAAAAAAAACAAACMQgAAAAAAAAAAAACMQgAAmEIAACBCAACMQgAAkkIzMxtCAAAAAIC/AAAAAAAAAAAAAHBCAACYQgAAAAAAAHBCAAA4QjMzG0IAAHBCAABEQjMzG0IAAAAAgL8AAAAAAAAAAAAAcEIAAJhCAAAAAAAAcEIAAERCMzMbQgAAcEIAAFBCMzMbQgAAAACAvwAAAAAAAAAAAABwQgAAmEIAAAAAAABwQgAAUEIzMxtCAABwQgAAXEIzMxtCAAAAAIC/AAAAAAAAAAAAAHBCAACYQgAAAAAAAHBCAABcQjMzG0IAAHBCAABoQjMzG0IAAAAAgL8AAAAAAAAAAAAAcEIAAJhCAAAAAAAAcEIAAGhCMzMbQgAAcEIAAHRCMzMbQgAAAACAvwAAAAAAAAAAAABwQgAAmEIAAAAAAABwQgAAdEIzMxtCAABwQgAAgEIzMxtCAAAAAIC/AAAAAAAAAAAAAHBCAACYQgAAAAAAAHBCAACAQjMzG0IAAHBCAACGQjMzG0IAAAAAgL8AAAAAAAAAAAAAcEIAAJhCAAAAAAAAcEIAAIZCMzMbQgAAcEIAAIxCMzMbQgAAAACAvwAAAAAAAAAAAABwQgAAmEIAAAAAAABwQgAAjEIzMxtCAABwQgAAkkIzMxtCAAAAAIC/AAAAAAAAAAAAAHBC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</script>
+<script id="sample-json" type="application/json">{"printer":"h2s","count":35,"placements":[{"a":90,"x":52,"y":79,"p":0},{"a":90,"x":69.5,"y":93,"p":0},{"a":90,"x":173,"y":44.5,"p":0},{"a":90,"x":87,"y":107,"p":0},{"a":90,"x":190.5,"y":58.5,"p":0},{"a":90,"x":104.5,"y":121,"p":0},{"a":90,"x":208,"y":72.5,"p":0},{"a":90,"x":122,"y":135,"p":0},{"a":90,"x":225.5,"y":86.5,"p":0},{"a":90,"x":139.5,"y":149,"p":0},{"a":90,"x":53.5,"y":211.5,"p":0},{"a":90,"x":243,"y":100.5,"p":0},{"a":90,"x":157,"y":163,"p":0},{"a":90,"x":71,"y":225.5,"p":0},{"a":90,"x":260.5,"y":114.5,"p":0},{"a":90,"x":174.5,"y":177,"p":0},{"a":90,"x":88.5,"y":239.5,"p":0},{"a":90,"x":278,"y":128.5,"p":0},{"a":90,"x":192,"y":191,"p":0},{"a":90,"x":106,"y":253.5,"p":0},{"a":90,"x":295.5,"y":142.5,"p":0},{"a":90,"x":209.5,"y":205,"p":0},{"a":90,"x":123.5,"y":267.5,"p":0},{"a":90,"x":227,"y":219,"p":0},{"a":90,"x":141,"y":281.5,"p":0},{"a":90,"x":244.5,"y":233,"p":0},{"a":90,"x":262,"y":247,"p":0},{"a":90,"x":279.5,"y":261,"p":0},{"a":90,"x":297,"y":275,"p":0},{"a":180,"x":38,"y":41,"p":0},{"a":315,"x":74.62,"y":54.62,"p":0},{"a":135,"x":137.62,"y":12.69,"p":0},{"a":135,"x":282.62,"y":12.69,"p":0},{"a":270,"x":41,"y":125,"p":0},{"a":270,"x":41,"y":199,"p":0}]}</script>
+<script>
+{
+const E = window.PlatePack;
+const $ = id => document.getElementById(id);
+const PRINTERS = [
+  ['h2s', 'Bambu H2S', 340, 320],
+  ['x1', 'Bambu X1 / P1 / P2S', 256, 256],
+  ['a1', 'Bambu A1', 256, 256],
+  ['a1m', 'Bambu A1 mini', 180, 180],
+  ['sv08m', 'Sovol SV08 Max', 500, 500],
+  ['core1', 'Prusa Core One', 250, 220],
+  ['custom', 'Custom size', null, null]
+];
+const PALETTE = ['#0f1012', '#1f3f8f', '#8a3d1c', '#2f6b3a', '#6b3f8a'];
+let parts = [];            // {name, tris, ratio, b}
+let result = null;         // {placements, kits, bedW, bedH}
+let worker = null, busy = false;
+
+$('printer').innerHTML = PRINTERS.map(p => `<option value="${p[0]}">${p[1]}</option>`).join('');
+const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+const saved = (() => { try { return JSON.parse(store && store.getItem('platepack.v1') || '{}'); } catch (e) { return {}; } })();
+for (const k of ['gap', 'edge', 'sup', 'smode']) if (saved[k] != null) $(k).value = saved[k];
+for (const k of ['a45', 'kits']) if (saved[k] != null) $(k).checked = saved[k];
+if (saved.printer) $('printer').value = saved.printer;
+if (saved.bed) $('bed').value = saved.bed;
+function remember() {
+  try { store && store.setItem('platepack.v1', JSON.stringify({ gap: $('gap').value, edge: $('edge').value, sup: $('sup').value, smode: $('smode').value, a45: $('a45').checked, kits: $('kits').checked, printer: $('printer').value, bed: $('bed').value })); } catch (e) {}
+}
+$('printer').addEventListener('change', () => {
+  const p = PRINTERS.find(x => x[0] === $('printer').value);
+  if (p && p[2]) $('bed').value = p[2] + ' x ' + p[3];
+  remember(); drawPlate();
+});
+for (const k of ['gap', 'edge', 'sup', 'smode', 'a45', 'kits', 'bed']) $(k).addEventListener('change', () => { remember(); sprites.clear(); drawPlate(); });
+
+function bedSize() {
+  const m = String($('bed').value).match(/([\d.]+)\s*[x×*,\s]\s*([\d.]+)/i);
+  const w = m ? +m[1] : 340, h = m ? +m[2] : 320;
+  return [Math.min(Math.max(w, 30), 1500), Math.min(Math.max(h, 30), 1500)];
+}
+
+// ---------- parts ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function renderParts() {
+  $('parts').innerHTML = parts.map((p, i) => {
+    const b = p.b, sx = (b[3] - b[0]).toFixed(0), sy = (b[4] - b[1]).toFixed(0), sz = (b[5] - b[2]).toFixed(0);
+    return `<li><span class="nm" title="${esc(p.name)}">${esc(p.name)}<span class="sz">${sx} × ${sy} × ${sz} mm</span></span>` +
+      (parts.length > 1 ? `<input type="number" min="1" max="20" value="${p.ratio}" data-i="${i}" id="ratio${i}" aria-label="Ratio for ${esc(p.name)}">` : '<span></span>') +
+      `<button class="x" data-del="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`;
+  }).join('');
+}
+$('parts').addEventListener('change', e => { const i = e.target.dataset.i; if (i != null) parts[+i].ratio = Math.max(1, Math.round(+e.target.value || 1)); });
+$('parts').addEventListener('click', e => { const i = e.target.dataset.del; if (i != null) { parts.splice(+i, 1); sprites.clear(); result = null; $('count').firstChild.textContent = '–'; $('export').disabled = true; renderParts(); drawPlate(); } });
+
+async function addFiles(files) {
+  for (const f of files) {
+    if (!/\.stl$/i.test(f.name)) { setStatus(`${f.name} isn't an STL file.`); continue; }
+    try {
+      const tris = E.parseSTL(await f.arrayBuffer());
+      if (!tris.length) throw new Error('no triangles');
+      parts.push({ name: f.name.replace(/\.stl$/i, ''), tris, ratio: 1, b: E.bounds(tris) });
+    } catch (e) { setStatus(`Couldn't read ${f.name}.`); }
+  }
+  sprites.clear();
+  if (result && !result.cfg) { result = null; $('count').firstChild.textContent = '–'; $('unit').textContent = 'parts'; $('export').disabled = true; drawPlate(); }
+  if (parts.length) { $('sampleNote').hidden = true; renderParts(); setStatus(parts.length + (parts.length > 1 ? ' parts loaded. Set the ratio for each, then Fill Plate.' : ' part loaded. Press Fill Plate.')); }
+}
+const drop = $('drop');
+drop.addEventListener('click', () => $('file').click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addFiles([...e.dataTransfer.files]); });
+
+// ---------- run ----------
+function setStatus(t) { $('status').textContent = t; }
+function cfgNow() {
+  const [w, h] = bedSize();
+  return { bedW: w, bedH: h, gap: Math.max(0, +$('gap').value || 0), edge: Math.max(0, +$('edge').value || 0),
+    supportClear: Math.max(0, +$('sup').value || 0), supportMode: $('smode').value, allow45: $('a45').checked, completeKitsOnly: $('kits').checked, res: Math.max(w, h) > 400 ? 0.75 : 0.5 };
+}
+$('go').addEventListener('click', () => {
+  if (busy) return;
+  if (!parts.length) { setStatus('Add an STL first.'); $('file').click(); return; }
+  const cfg = cfgNow();
+  for (const p of parts) {
+    const b = p.b, d = Math.hypot(b[3] - b[0], b[4] - b[1]);
+    if (Math.min(b[3] - b[0], b[4] - b[1]) > Math.min(cfg.bedW, cfg.bedH)) { setStatus(`${p.name} is bigger than the plate.`); return; }
+  }
+  busy = true; $('go').disabled = true; $('export').disabled = true; $('bar').style.width = '8%';
+  setStatus('Packing… trying patterns and orientations.');
+  let timer = null;
+  const onMsg = m => {
+    if (m.type === 'progress') setStatus(`Packing… best so far ${m.n}.`);
+    if (m.type === 'error') { clearInterval(timer); busy = false; $('go').disabled = false; $('bar').style.width = '0'; setStatus('Something went wrong: ' + m.msg); }
+    if (m.type === 'done') {
+      clearInterval(timer); busy = false; $('go').disabled = false; $('bar').style.width = '100%';
+      result = { placements: m.placements, kits: m.kits, bedW: cfg.bedW, bedH: cfg.bedH, cfg };
+      showResult(m.ms); setTimeout(() => { $('bar').style.width = '0'; }, 900);
+    }
+  };
+  let tick = 8; timer = setInterval(() => { tick = Math.min(92, tick + (92 - tick) * 0.08); $('bar').style.width = tick + '%'; }, 400);
+  const job = { parts: parts.map(p => ({ tris: p.tris, ratio: p.ratio })), cfg };
+  try {
+    worker && worker.terminate();
+    worker = new Worker(URL.createObjectURL(new Blob([document.getElementById('engine').textContent, '\n', WORKER_MAIN], { type: 'text/javascript' })));
+    worker.onmessage = ev => onMsg(ev.data);
+    worker.onerror = () => { worker.terminate(); worker = null; runHere(job, onMsg); };
+    worker.postMessage(job);
+  } catch (e) { worker = null; runHere(job, onMsg); }
+  return;
+});
+
+function showResult(ms) {
+  const n = result.placements.length;
+  if (result.kits != null) { $('count').firstChild.textContent = result.kits; $('unit').textContent = result.kits === 1 ? 'kit' : 'kits'; }
+  else { $('count').firstChild.textContent = n; $('unit').textContent = n === 1 ? 'part' : 'parts'; }
+  const angled = result.placements.filter(p => p.ang % 90).length;
+  setStatus(n ? `${n} parts placed in ${(ms / 1000).toFixed(1)} s` + (angled ? `, ${angled} as 45° fillers.` : '.') : 'Nothing fits with these settings. Try a smaller gap or margin.');
+  $('export').disabled = !n || !parts.length;
+  drawPlate();
+}
+
+const WORKER_MAIN = `self.onmessage = (ev) => {
+  const E = self.PlatePack; const { parts, cfg } = ev.data; const t0 = Date.now();
+  const progress = (msg, n) => self.postMessage({ type: 'progress', msg, n });
+  try {
+    let r, kits = null;
+    if (parts.length === 1) r = E.fillPlate(parts[0].tris, cfg, progress);
+    else { r = E.fillKits(parts.map(p => p.tris), parts.map(p => p.ratio), cfg, progress); kits = r.kits; }
+    self.postMessage({ type: 'done', placements: E.placementsMM(r), kits, ms: Date.now() - t0 });
+  } catch (e) { self.postMessage({ type: 'error', msg: String(e && e.message || e) }); }
+};`;
+function runHere(job, onMsg) {      // used only if the browser refuses a worker
+  setStatus('Packing… (this browser runs it on the page, so it may pause briefly)');
+  setTimeout(() => {
+    const t0 = Date.now();
+    try {
+      let r, kits = null;
+      if (job.parts.length === 1) r = E.fillPlate(job.parts[0].tris, job.cfg);
+      else { r = E.fillKits(job.parts.map(p => p.tris), job.parts.map(p => p.ratio), job.cfg); kits = r.kits; }
+      onMsg({ type: 'done', placements: E.placementsMM(r), kits, ms: Date.now() - t0 });
+    } catch (e) { onMsg({ type: 'error', msg: String(e && e.message || e) }); }
+  }, 60);
+}
+
+// ---------- preview ----------
+const sprites = new Map(); // key part|ang -> {img, ox, oy, scale}
+function sprite(pi, ang, scale) {
+  const key = pi + '|' + ang + '|' + scale.toFixed(4);
+  if (sprites.has(key)) return sprites.get(key);
+  const p = parts[pi] || sampleParts[pi]; const t = p.tris, b = p.b;
+  const cx = (b[0] + b[3]) / 2, cy = (b[1] + b[4]) / 2, a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const r = Math.hypot(b[3] - b[0], b[4] - b[1]) / 2 + 2, size = Math.ceil(2 * r * scale) + 2;
+  const cv = document.createElement('canvas'); cv.width = cv.height = size; const g = cv.getContext('2d');
+  const sup = cfgNow().supportMode !== 'none' && (cfgNow().supportClear > 0 || cfgNow().supportMode === 'tree');
+  const cosT = Math.cos(45 * Math.PI / 180);
+  const P = (x, y) => { const dx = x - cx, dy = y - cy; return [size / 2 + (dx * c - dy * s) * scale, size / 2 - (dx * s + dy * c) * scale]; };
+  g.fillStyle = PALETTE[pi % PALETTE.length];
+  g.strokeStyle = PALETTE[pi % PALETTE.length]; g.lineWidth = 0.6;
+  const zone = [];
+  for (let i = 0; i < t.length; i += 9) {
+    const A = P(t[i], t[i + 1]), B = P(t[i + 3], t[i + 4]), C = P(t[i + 6], t[i + 7]);
+    g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fill(); g.stroke();
+    if (sup) {
+      const ux = t[i + 3] - t[i], uy = t[i + 4] - t[i + 1], uz = t[i + 5] - t[i + 2], vx = t[i + 6] - t[i], vy = t[i + 7] - t[i + 1], vz = t[i + 8] - t[i + 2];
+      const nz = ux * vy - uy * vx, nl = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz) || 1;
+      if (nz / nl < -cosT && Math.min(t[i + 2], t[i + 5], t[i + 8]) - b[2] > 0.4) zone.push(A, B, C);
+    }
+  }
+  g.fillStyle = 'rgba(125,155,255,.75)';
+  for (let i = 0; i < zone.length; i += 3) { g.beginPath(); g.moveTo(zone[i][0], zone[i][1]); g.lineTo(zone[i + 1][0], zone[i + 1][1]); g.lineTo(zone[i + 2][0], zone[i + 2][1]); g.closePath(); g.fill(); }
+  const sp = { cv, half: size / 2 }; sprites.set(key, sp); return sp;
+}
+function drawPlate() {
+  const cv = $('cv'), box = $('plateBox');
+  const [bw, bh] = result ? [result.bedW, result.bedH] : bedSize();
+  box.style.aspectRatio = bw + '/' + bh;
+  const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sc = Math.min(W / bw, H / bh);
+  g.fillStyle = '#3a3e45'; g.fillRect(0, 0, bw * sc, bh * sc);
+  g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1;
+  for (let x = 0; x <= bw; x += 10) { g.beginPath(); g.moveTo(x * sc, 0); g.lineTo(x * sc, bh * sc); g.stroke(); }
+  for (let y = 0; y <= bh; y += 10) { g.beginPath(); g.moveTo(0, bh * sc - y * sc); g.lineTo(bw * sc, bh * sc - y * sc); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,.22)'; g.strokeRect(0.5, 0.5, bw * sc - 1, bh * sc - 1);
+  if (!result) return;
+  for (const p of result.placements) {
+    const sp = sprite(p.part, p.ang, sc * dpr);
+    g.drawImage(sp.cv, p.x * sc - sp.half / dpr, (bh - p.y) * sc - sp.half / dpr, sp.cv.width / dpr, sp.cv.height / dpr);
+  }
+}
+new ResizeObserver(() => { sprites.clear(); drawPlate(); }).observe($('plateBox'));
+
+// ---------- export ----------
+$('export').addEventListener('click', () => {
+  if (!result || !result.placements.length) return;
+  const src = parts.length ? parts : sampleParts;
+  const objects = src.map(p => ({ tris: p.tris, cx: (p.b[0] + p.b[3]) / 2, cy: (p.b[1] + p.b[4]) / 2, zmin: p.b[2], name: (p.name || 'part').replace(/[^\w\- ]+/g, '_') }));
+  const data = E.build3MF(objects, result.placements.map(p => ({ obj: p.part, ang: p.ang, x: p.x, y: p.y })));
+  const base = src.length === 1 ? objects[0].name : 'kit';
+  const filename = `${base} x${result.placements.length} plate.3mf`;
+  const url = URL.createObjectURL(new Blob([data], { type: 'model/3mf' }));
+  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  setStatus(`Saved ${filename}. Open it in Bambu Studio or OrcaSlicer and slice.`);
+});
+
+// ---------- sample on first load ----------
+let sampleParts = [];
+(async () => {
+  try {
+    const bin = atob(document.getElementById('sample-stl').textContent.trim()); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const stl = u8.buffer, js = JSON.parse(document.getElementById('sample-json').textContent);
+    const tris = E.parseSTL(stl);
+    sampleParts = [{ name: 'hook body', tris, ratio: 1, b: E.bounds(tris) }];
+    if (parts.length || result) return;
+    const pr = PRINTERS.find(p => p[0] === js.printer);
+    result = { placements: js.placements.map(p => ({ ang: p.a, x: p.x, y: p.y, part: p.p })), kits: null, bedW: pr[2], bedH: pr[3] };
+    $('count').firstChild.textContent = result.placements.length;
+    drawPlate();
+  } catch (e) { $('sampleNote').hidden = true; $('count').firstChild.textContent = '0'; drawPlate(); }
+})();
+drawPlate();
+}
+</script>
+</body>
+</html>
