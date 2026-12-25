@@ -25,6 +25,19 @@ button,input,select{font:inherit}
 .strip .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 .strip h1{margin:0;font-size:34px;line-height:1.05}
 .strip p{margin:0;opacity:.92;font-size:15px}
+.helpbtn{margin-left:auto;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:10px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.helpbtn:hover{background:rgba(255,255,255,.14)}
+dialog#help{max-width:640px;width:calc(100% - 32px);border:0;border-radius:14px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#help::backdrop{background:rgba(5,10,30,.55)}
+#help .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cobalt);color:#fff;padding:12px 18px}
+#help .hd h2{margin:0;font-size:24px}
+#help .hd button{min-width:44px;min-height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer;border-radius:8px}
+#help .bd{padding:6px 20px 20px;max-height:70vh;overflow:auto;font-size:15px}
+#help h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;margin:18px 0 6px}
+#help ol,#help ul{margin:0;padding-left:22px}#help li{margin:4px 0}
+#help .mail{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:18px}
+#help .mail a{color:var(--cobalt-ink);font-weight:600;overflow-wrap:anywhere}
+
 main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -54,10 +67,45 @@ details .body{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 </style>
 <header class="strip"><div class="in">
 <h1>Plate Packer</h1>
-<p>One click fills the plate: nested patterns, quarter turns, corner fillers, clearance where supports go.</p><p style="margin-left:auto;font-size:13px;opacity:.85">by TME Design Works</p>
+<p>One click fills the plate: nested patterns, quarter turns, corner fillers, clearance where supports go.</p><p style="font-size:13px;opacity:.85">by TME Design Works</p>
+<button class="helpbtn" id="helpBtn">Help</button>
 </div></header>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="hd"><h2 id="helpTitle">How to use Plate Packer</h2><button id="helpClose" aria-label="Close help">×</button></div>
+  <div class="bd">
+    <h3>Quick start</h3>
+    <ol>
+      <li>In your slicer, lay the part the way you'll print it, then export it as an STL.</li>
+      <li>Drop the STL onto the box at the top left, or tap it to choose a file.</li>
+      <li>Pick your printer, or type your plate size (width x depth in mm).</li>
+      <li>Press <b>Fill Plate</b>. Bigger parts and plates take a few seconds.</li>
+      <li>Press <b>Export 3MF</b> and open the file in Bambu Studio or OrcaSlicer. If it asks to load the file as one object with multiple parts, choose <b>No</b>, so every copy stays its own object.</li>
+    </ol>
+    <h3>Good to know</h3>
+    <ul>
+      <li><b>Your orientation stays.</b> Parts only turn flat on the plate (quarter turns, plus optional 45° fillers), so the face on the bed and the layer direction never change.</li>
+      <li><b>Kits.</b> Drop in several STLs and set a number beside each for the ratio, e.g. 1 : 1 : 1. With "Complete kits only" on, you get whole sets and nothing extra.</li>
+      <li><b>Clear</b> empties the plate. <b>Try the sample part</b> shows a demo plate.</li>
+      <li>Everything runs in your browser. Your files never leave your computer.</li>
+    </ul>
+    <h3>Advanced settings</h3>
+    <ul>
+      <li><b>Gap between parts</b> and <b>Edge margin</b>, in mm.</li>
+      <li><b>Supports:</b> match your slicer. <i>Standard</i> keeps clear space around overhangs. <i>Tree</i> reserves much more, because tree branches anchor far out. <i>None</i> is for support-free parts, or supports painted to stand on the part itself. It packs the tightest.</li>
+      <li><b>Support clearance:</b> how much room to keep around supported overhangs.</li>
+      <li><b>Allow 45° corner fillers:</b> angled copies in leftover space. Turn it off to keep every part square to the plate.</li>
+    </ul>
+    <h3>If something's off</h3>
+    <ul>
+      <li><b>The slicer flags supports clashing:</b> switch Supports to Tree, or raise Support clearance.</li>
+      <li><b>Nothing fits:</b> lower the gap or edge margin, or check the plate size.</li>
+      <li><b>The part looks wrong:</b> re-export it from your slicer laid flat the way it prints.</li>
+    </ul>
+    <div class="mail"><b>Questions, bugs or feature ideas?</b><br>Email <a href="mailto:tmedesignworks@gmail.com?subject=Plate%20Packer">tmedesignworks@gmail.com</a>. Sending a part that packs badly helps the most.</div>
+  </div>
+</dialog>
 <main>
-<section class="panel" aria-label="Setup">
+<section class="panel" aria-label="Setup"><form id="setup" autocomplete="off" onsubmit="return false" style="display:contents">
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add STL files">
     <strong>Drop STL files here</strong>
     <span>or tap to choose. Lay each part the way you'll print it first.</span>
@@ -92,6 +140,7 @@ details .body{display:flex;flex-direction:column;gap:12px;margin-top:10px}
       <label class="chk"><input type="checkbox" id="kits" checked><span>Complete kits only<small>With several parts, keep only whole sets in the ratio you set.</small></span></label>
     </div>
   </details>
+  </form>
   <p class="tip">Parts only turn flat on the plate, so the face on the bed and the layer direction stay as you set them.</p>
 </section>
 
@@ -108,22 +157,24 @@ canvas{width:100%;height:100%;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .sample{font-size:13px;color:var(--mute)}
+.linkish{background:none;border:0;padding:0 4px;min-height:32px;color:var(--cobalt-ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .bar b{display:block;height:100%;width:0;background:var(--cobalt);transition:width .4s}
 </style>
 <section class="stage" aria-label="Plate">
   <div class="result">
-    <p class="big" id="count">35<span id="unit">parts</span></p>
-    <p class="status" id="status" aria-live="polite">Ready.</p>
-    <button class="exp" id="export">Export 3MF</button>
+    <p class="big" id="count">–<span id="unit">parts</span></p>
+    <p class="status" id="status" aria-live="polite">Drop an STL to start.</p>
+    <button class="exp" id="clear">Clear</button>
+    <button class="exp" id="export" disabled>Export 3MF</button>
   </div>
   <div class="bar" aria-hidden="true"><b id="bar"></b></div>
   <div class="plate" id="plateBox"><canvas id="cv" role="img" aria-label="Top-down view of the packed plate"></canvas></div>
-  <div class="legend"><span><i style="background:#0f1012;outline:1px solid #6b7180"></i>Part</span><span><i style="background:rgba(125,155,255,.55)"></i>Support zone, kept clear</span><span id="sampleNote" class="sample">Sample: a hook body, 35 on a Bambu H2S plate.</span></div>
+  <div class="legend"><span><i style="background:#0f1012;outline:1px solid #6b7180"></i>Part</span><span><i style="background:rgba(125,155,255,.55)"></i>Support zone, kept clear</span><button id="sampleNote" class="sample linkish">Try the sample part</button></div>
 </section>
 </main>
 <footer style="max-width:1240px;margin:0 auto;padding:0 16px 28px;font-size:13px;color:var(--mute)">
-Plate Packer v1.0 · Runs entirely in your browser; your files never leave your computer. · Free and open source under the MIT license.
+Plate Packer v1.0 · Runs entirely in your browser; your files never leave your computer. · Free and open source under the MIT license. · Questions or ideas: tmedesignworks@gmail.com
 </footer>
 
 <script id="engine">
@@ -258,7 +309,7 @@ function makeShapes(tris, angles, opts) {
         const vx = R[i + 6] - R[i], vy = R[i + 7] - R[i + 1], vz = R[i + 8] - R[i + 2];
         const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nl = Math.hypot(nx, ny, nz) || 1;
         const zmin = Math.min(R[i + 2], R[i + 5], R[i + 8]) - b[2];
-        if (nz / nl < -cosT && zmin > 0.4) {
+        if (nz / nl < -cosT - 0.02 && zmin > 0.4) {
           if (opts.supportMode === 'tree') {
             // tree branches lean out, so the anchor can land up to ~0.8 x the overhang height away
             const zmid = (R[i + 2] + R[i + 5] + R[i + 8]) / 3 - b[2];
@@ -583,12 +634,11 @@ let worker = null, busy = false;
 $('printer').innerHTML = PRINTERS.map(p => `<option value="${p[0]}">${p[1]}</option>`).join('');
 const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
 const saved = (() => { try { return JSON.parse(store && store.getItem('platepack.v1') || '{}'); } catch (e) { return {}; } })();
-for (const k of ['gap', 'edge', 'sup', 'smode']) if (saved[k] != null) $(k).value = saved[k];
-for (const k of ['a45', 'kits']) if (saved[k] != null) $(k).checked = saved[k];
-if (saved.printer) $('printer').value = saved.printer;
+// settings reset to defaults on every open; only the printer and plate size are remembered
+if (saved.printer && PRINTERS.some(p => p[0] === saved.printer)) $('printer').value = saved.printer;
 if (saved.bed) $('bed').value = saved.bed;
 function remember() {
-  try { store && store.setItem('platepack.v1', JSON.stringify({ gap: $('gap').value, edge: $('edge').value, sup: $('sup').value, smode: $('smode').value, a45: $('a45').checked, kits: $('kits').checked, printer: $('printer').value, bed: $('bed').value })); } catch (e) {}
+  try { store && store.setItem('platepack.v1', JSON.stringify({ printer: $('printer').value, bed: $('bed').value })); } catch (e) {}
 }
 $('printer').addEventListener('change', () => {
   const p = PRINTERS.find(x => x[0] === $('printer').value);
@@ -709,6 +759,27 @@ function runHere(job, onMsg) {      // used only if the browser refuses a worker
   }, 60);
 }
 
+function clearAll() {
+  if (busy && worker) { worker.terminate(); worker = null; busy = false; $('go').disabled = false; }
+  parts = []; result = null; sprites.clear(); renderParts();
+  $('count').firstChild.textContent = '–'; $('unit').textContent = 'parts'; $('export').disabled = true; $('bar').style.width = '0';
+  $('sampleNote').hidden = false; setStatus('Drop an STL to start.'); drawPlate();
+}
+$('clear').addEventListener('click', clearAll);
+$('sampleNote').addEventListener('click', () => {
+  const js = window.__sample; if (!js || !sampleParts.length) return;
+  parts = []; renderParts(); sprites.clear();
+  const pr = PRINTERS.find(p => p[0] === js.printer);
+  result = { placements: js.placements.map(p => ({ ang: p.a, x: p.x, y: p.y, part: p.p })), kits: null, bedW: pr[2], bedH: pr[3] };
+  $('count').firstChild.textContent = result.placements.length; $('unit').textContent = 'parts'; $('export').disabled = false;
+  setStatus('Sample: a hook body, 35 on a Bambu H2S plate. Drop your own STL to replace it.'); drawPlate();
+});
+
+const help = document.getElementById('help');
+document.getElementById('helpBtn').addEventListener('click', () => { if (help.showModal) help.showModal(); else help.setAttribute('open', ''); });
+document.getElementById('helpClose').addEventListener('click', () => help.close ? help.close() : help.removeAttribute('open'));
+help.addEventListener('click', e => { if (e.target === help) help.close(); });
+
 // ---------- preview ----------
 const sprites = new Map(); // key part|ang -> {img, ox, oy, scale}
 function sprite(pi, ang, scale) {
@@ -730,7 +801,7 @@ function sprite(pi, ang, scale) {
     if (sup) {
       const ux = t[i + 3] - t[i], uy = t[i + 4] - t[i + 1], uz = t[i + 5] - t[i + 2], vx = t[i + 6] - t[i], vy = t[i + 7] - t[i + 1], vz = t[i + 8] - t[i + 2];
       const nz = ux * vy - uy * vx, nl = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz) || 1;
-      if (nz / nl < -cosT && Math.min(t[i + 2], t[i + 5], t[i + 8]) - b[2] > 0.4) zone.push(A, B, C);
+      if (nz / nl < -cosT - 0.02 && Math.min(t[i + 2], t[i + 5], t[i + 8]) - b[2] > 0.4) zone.push(A, B, C);
     }
   }
   g.fillStyle = 'rgba(125,155,255,.75)';
@@ -781,11 +852,7 @@ let sampleParts = [];
     const stl = u8.buffer, js = JSON.parse(document.getElementById('sample-json').textContent);
     const tris = E.parseSTL(stl);
     sampleParts = [{ name: 'hook body', tris, ratio: 1, b: E.bounds(tris) }];
-    if (parts.length || result) return;
-    const pr = PRINTERS.find(p => p[0] === js.printer);
-    result = { placements: js.placements.map(p => ({ ang: p.a, x: p.x, y: p.y, part: p.p })), kits: null, bedW: pr[2], bedH: pr[3] };
-    $('count').firstChild.textContent = result.placements.length;
-    drawPlate();
+    window.__sample = js;
   } catch (e) { $('sampleNote').hidden = true; $('count').firstChild.textContent = '0'; drawPlate(); }
 })();
 drawPlate();
